@@ -25,10 +25,7 @@ workflows:
     '.github/workflows/swiftlint.yml':
         - 'actions/checkout@v7.0.1'
         - 'nnsnodnb/action-swiftlint@v1.0.0'
-    '.github/workflows/tests.yml':
-        - 'actions/cache@v6.1.0'
-        - 'actions/checkout@v7.0.1'
-        - 'actions/upload-artifact@v7.0.2'
+    '.github/workflows/tests.yml': []
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
