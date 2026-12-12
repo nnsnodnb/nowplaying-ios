@@ -1,5 +1,5 @@
 {
-  "originHash" : "6bc33a73f1cc1f9ab5fb8c7ddc992e793e1690bbad5fed1fbcad37837bca7132",
+  "originHash" : "a6f07e251b4f8e0fed3ef09b50c07122d827a6a2f792a022b6588f50a5ab0bb1",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -204,8 +204,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RevenueCat/purchases-ios-spm.git",
       "state" : {
-        "revision" : "66ea5896c43ba7faf282eaf42a3ebd8216d3e96a",
-        "version" : "5.107.0"
+        "revision" : "8e4e3828e261c1def7ba148412c1269d4ba14a0a",
+        "version" : "5.109.0"
       }
     },
     {
