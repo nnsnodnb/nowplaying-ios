@@ -1,5 +1,5 @@
 {
-  "originHash" : "281937d7be4626fea373177f255451e60edec6544b4aeb048c3fd56f9f65a67f",
+  "originHash" : "220cbb0eb31d49bf8b53f95af48356602932d185d9166247610fc6068d5e10ea",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -177,8 +177,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/kean/Nuke.git",
       "state" : {
-        "revision" : "c240552c973374c25dc32dd4b8a426754449b5d3",
-        "version" : "14.0.0"
+        "revision" : "5cc9c4bc99d57b54c9cbf6bbaa284396390e3206",
+        "version" : "14.0.1"
       }
     },
     {
