@@ -229,8 +229,50 @@ public struct SettingFeature: Sendable {
 // MARK: - SettingFeature.Destination.State Equatable
 extension SettingFeature.Destination.State: Equatable {}
 
+// MARK: - SettingFeature.Destination.CaseScope
+public extension SettingFeature.Destination.CaseScope {
+  static var _allCaseKeyPaths: [PartialCaseKeyPath<SettingFeature.Destination.CaseScope>] {
+    [\.twitterSetting, \.blueskySetting, \.mastodonSetting, \.paidContent, \.licenseList]
+  }
+
+  var `case`: PartialCaseKeyPath<SettingFeature.Destination.CaseScope> {
+    switch self {
+    case .twitterSetting:
+      \.twitterSetting
+    case .blueskySetting:
+      \.blueskySetting
+    case .mastodonSetting:
+      \.mastodonSetting
+    case .paidContent:
+      \.paidContent
+    case .licenseList:
+      \.licenseList
+    }
+  }
+}
+
 // MARK: - SettingFeature.Path.State Equatable
 extension SettingFeature.Path.State: Equatable {}
+
+// MARK: - SettingFeature.Path.CaseScope
+public extension SettingFeature.Path.CaseScope {
+  static var _allCaseKeyPaths: [PartialCaseKeyPath<SettingFeature.Path.CaseScope>] {
+    [\.twitterAccountManage, \.blueskyAccountManage, \.mastodonAccountManage, \.licenseDetail]
+  }
+
+  var `case`: PartialCaseKeyPath<SettingFeature.Path.CaseScope> {
+    switch self {
+    case .twitterAccountManage:
+      \.twitterAccountManage
+    case .blueskyAccountManage:
+      \.blueskyAccountManage
+    case .mastodonAccountManage:
+      \.mastodonAccountManage
+    case .licenseDetail:
+      \.licenseDetail
+    }
+  }
+}
 
 public struct SettingPage: View {
   // MARK: - Properties

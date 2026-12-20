@@ -20,7 +20,7 @@ jobs:
     uses: nnsnodnb/.github/.github/workflows/xcode-test.yml@642d1a48c63ad88801b1026dfb036520b28052c9
     with:
       runs-on: xcode-27
-      xcode-version: Xcode_27.2.0
+      xcode-version: Xcode_27.3.0
       workspace: NowPlaying.xcworkspace
       schemes: |
         NowPlayingPackageTests

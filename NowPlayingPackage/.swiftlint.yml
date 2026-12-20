@@ -84,6 +84,11 @@ file_length:
   warning: 700
   error: 1200
 
+identifier_name:
+  excluded:
+    - id
+    - _allCaseKeyPaths
+
 type_body_length:
   warning: 500
   error: 1000

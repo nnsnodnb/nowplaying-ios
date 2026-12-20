@@ -124,6 +124,28 @@ public struct RootFeature: Sendable {
 // MARK: - RootFeature.Destination.State Equatable
 extension RootFeature.Destination.State: Equatable {}
 
+// MARK: - RootFeature.Destination.CaseScope
+public extension RootFeature.Destination.CaseScope {
+  static var _allCaseKeyPaths: [PartialCaseKeyPath<RootFeature.Destination.CaseScope>] {
+    [\.appInfo, \.consent, \.signInAnonymously, \.migrateV320, \.play]
+  }
+
+  var `case`: PartialCaseKeyPath<RootFeature.Destination.CaseScope> {
+    switch self {
+    case .appInfo:
+      \.appInfo
+    case .consent:
+      \.consent
+    case .signInAnonymously:
+      \.signInAnonymously
+    case .migrateV320:
+      \.migrateV320
+    case .play:
+      \.play
+    }
+  }
+}
+
 @MemberwiseInit(.public)
 public struct RootPage: View {
   // MARK: - Properties
