@@ -67,7 +67,7 @@ jobs:
         id: show-build-settings
         run: |
           ./ci_scripts/get_marketing_version.sh \
-            "${SCHEME}"
+            "${SCHEME}" \
             "Release" \
             "${SCHEME}"
 
