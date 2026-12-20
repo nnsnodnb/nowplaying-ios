@@ -13,21 +13,52 @@ platform :ios do
   # Utility
   desc "Update MARKETING_VERSION & CURRENT_PROJECT_VERSION"
   lane :update_app_version do
-    ["App/AdHoc/AdHoc.xcodeproj", "App/Production/Production.xcodeproj", "App/Develop/Develop.xcodeproj"].each do |xcodeproj|
-      version = get_build_number(
-        xcodeproj: xcodeproj,
+    ["AdHoc", "Production", "Develop"].each do |scheme|
+      current_project_version = get_setting(
+        scheme: scheme,
+        key: "CURRENT_PROJECT_VERSION",
+      ).to_i
+      set_setting(
+        scheme: scheme,
+        key: "CURRENT_PROJECT_VERSION",
+        value: current_project_version + 1
       )
-      update_xcodeproj(
-        xcodeproj: xcodeproj,
-        options: {
-          "CURRENT_PROJECT_VERSION": version.to_i + 1,
-          "MARKETING_VERSION": "3.3.0",
-        }
+      set_setting(
+        scheme: scheme,
+        key: "MARKETING_VERSION",
+        value: "3.3.0",
       )
     end
   end
 
   # Private
+  desc "Get setting"
+  private_lane :get_setting do |options|
+    scheme = options[:scheme]
+    key = options[:key]
+    cmd = (
+      "xcrun xcodeproj setting get #{key} " \
+      "--project ../App/#{scheme}/#{scheme}.xcodeproj " \
+      "--target #{scheme} " \
+      "--config Debug " \
+      "| sed -nE \"s/^ *Debug: '([^']*)'.*/\\1/p\""
+    )
+    sh(cmd)
+  end
+
+  desc "Set setting"
+  private_lane :set_setting do |options|
+    scheme = options[:scheme]
+    key = options[:key]
+    value = options[:value]
+    cmd = (
+      "xcrun xcodeproj setting set #{key} #{value} " \
+      "--project ../App/#{scheme}/#{scheme}.xcodeproj " \
+      "--target #{scheme}"
+    )
+    sh(cmd)
+  end
+
   desc "Create temporary Keychain for CI"
   private_lane :keychain do
     if is_ci
