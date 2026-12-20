@@ -58,7 +58,8 @@ jobs:
         id: show-build-settings
         run: |
           ./ci_scripts/get_marketing_version.sh \
-            "${APP_NAME}" \
+            "${SCHEME}" \
+            "Release" \
             "${SCHEME}"
 
       - name: Build Production.ipa
