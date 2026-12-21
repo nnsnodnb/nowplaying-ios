@@ -8,7 +8,7 @@ on:
 
 jobs:
   recompute:
-    uses: nnsnodnb/.github/.github/workflows/recompute-package-resolved.yml@642d1a48c63ad88801b1026dfb036520b28052c9
+    uses: nnsnodnb/.github/.github/workflows/recompute-package-resolved.yml@e116d54f4bd22e5d3a9b6b3491bfeb777ef7ebd7
     with:
       runs-on: xcode-27
       developer-dir: /Applications/Xcode_27.3.0.app/Contents/Developer
