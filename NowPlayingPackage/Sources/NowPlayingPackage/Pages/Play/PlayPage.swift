@@ -20,7 +20,18 @@ public struct PlayFeature: Sendable {
     case tweet(TweetFeature)
     case post(PostFeature)
     case toot(TootFeature)
+    @ReducerCaseIgnored
     case alert(AlertState<Alert>)
+
+    // MARK: - Action
+    @CasePathable
+    public enum Action {
+      case setting(SettingFeature.Action)
+      case tweet(TweetFeature.Action)
+      case post(PostFeature.Action)
+      case toot(TootFeature.Action)
+      case alert(Alert)
+    }
 
     // MARK: - Alert
     @CasePathable
@@ -444,23 +455,16 @@ public struct PlayPage: View {
     .task {
       store.send(.onAppear)
     }
-    .sheet(item: $store.scope(\.destination, action: \.destination).tweet) { store in
+    .sheet(item: $store.scope(\.$destination, action: \.destination).tweet) { store in
       TweetPage(store: store)
     }
-    .sheet(item: $store.scope(\.destination, action: \.destination).post) { store in
+    .sheet(item: $store.scope(\.$destination, action: \.destination).post) { store in
       PostPage(store: store)
     }
-    .sheet(item: $store.scope(\.destination, action: \.destination).toot) { store in
+    .sheet(item: $store.scope(\.$destination, action: \.destination).toot) { store in
       TootPage(store: store)
     }
-    .alert(
-      $store.scope(\.destination, action: \.destination).alert,
-      action: { action in
-        if let action {
-          store.send(.destination(.presented(.alert(action))))
-        }
-      },
-    )
+    .alert($store.scope(\.$destination, action: \.destination).alert)
     .analyticsScreen(screenName: .play)
   }
 
