@@ -413,28 +413,6 @@ public struct PlayFeature: Sendable {
 // MARK: - PlayFeature.Destination.State Equatable
 extension PlayFeature.Destination.State: Equatable {}
 
-// MARK: - PlayFeature.Destination.CaseScope
-public extension PlayFeature.Destination.CaseScope {
-  static var _allCaseKeyPaths: [PartialCaseKeyPath<PlayFeature.Destination.CaseScope>] {
-    [\.setting, \.tweet, \.post, \.toot, \.alert]
-  }
-
-  var `case`: PartialCaseKeyPath<PlayFeature.Destination.CaseScope> {
-    switch self {
-    case .setting:
-      \.setting
-    case .tweet:
-      \.tweet
-    case .post:
-      \.post
-    case .toot:
-      \.toot
-    case .alert:
-      \.alert
-    }
-  }
-}
-
 public struct PlayPage: View {
   // MARK: - Properties
   @Bindable public var store: StoreOf<PlayFeature>
