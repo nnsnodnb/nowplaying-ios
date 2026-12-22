@@ -20,7 +20,18 @@ public struct PlayFeature: Sendable {
     case tweet(TweetFeature)
     case post(PostFeature)
     case toot(TootFeature)
+    @ReducerCaseIgnored
     case alert(AlertState<Alert>)
+
+    // MARK: - Action
+    @CasePathable
+    public enum Action {
+      case setting(SettingFeature.Action)
+      case tweet(TweetFeature.Action)
+      case post(PostFeature.Action)
+      case toot(TootFeature.Action)
+      case alert(Alert)
+    }
 
     // MARK: - Alert
     @CasePathable
@@ -413,28 +424,6 @@ public struct PlayFeature: Sendable {
 // MARK: - PlayFeature.Destination.State Equatable
 extension PlayFeature.Destination.State: Equatable {}
 
-// MARK: - PlayFeature.Destination.CaseScope
-public extension PlayFeature.Destination.CaseScope {
-  static var _allCaseKeyPaths: [PartialCaseKeyPath<PlayFeature.Destination.CaseScope>] {
-    [\.setting, \.tweet, \.post, \.toot, \.alert]
-  }
-
-  var `case`: PartialCaseKeyPath<PlayFeature.Destination.CaseScope> {
-    switch self {
-    case .setting:
-      \.setting
-    case .tweet:
-      \.tweet
-    case .post:
-      \.post
-    case .toot:
-      \.toot
-    case .alert:
-      \.alert
-    }
-  }
-}
-
 public struct PlayPage: View {
   // MARK: - Properties
   @Bindable public var store: StoreOf<PlayFeature>
@@ -466,23 +455,16 @@ public struct PlayPage: View {
     .task {
       store.send(.onAppear)
     }
-    .sheet(item: $store.scope(\.destination, action: \.destination).tweet) { store in
+    .sheet(item: $store.scope(\.$destination, action: \.destination).tweet) { store in
       TweetPage(store: store)
     }
-    .sheet(item: $store.scope(\.destination, action: \.destination).post) { store in
+    .sheet(item: $store.scope(\.$destination, action: \.destination).post) { store in
       PostPage(store: store)
     }
-    .sheet(item: $store.scope(\.destination, action: \.destination).toot) { store in
+    .sheet(item: $store.scope(\.$destination, action: \.destination).toot) { store in
       TootPage(store: store)
     }
-    .alert(
-      $store.scope(\.destination, action: \.destination).alert,
-      action: { action in
-        if let action {
-          store.send(.destination(.presented(.alert(action))))
-        }
-      },
-    )
+    .alert($store.scope(\.$destination, action: \.destination).alert)
     .analyticsScreen(screenName: .play)
   }
 

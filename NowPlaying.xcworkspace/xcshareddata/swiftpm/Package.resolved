@@ -1,5 +1,5 @@
 {
-  "originHash" : "faf77df512b0e4cb2a9b2f458049888375c8b9d50f4380822dd369989441e577",
+  "originHash" : "6092dc96be4ff934abc0d1df5a15c88da64e13a96537e60c2e6e37733f139182",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -294,8 +294,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-composable-architecture.git",
       "state" : {
-        "revision" : "be32229361c456bf5a4edf51b2a9f2eefaf8e998",
-        "version" : "1.27.0"
+        "revision" : "c4dad0517b008811670a2a6a984b6334d044d070",
+        "version" : "1.27.1"
       }
     },
     {
