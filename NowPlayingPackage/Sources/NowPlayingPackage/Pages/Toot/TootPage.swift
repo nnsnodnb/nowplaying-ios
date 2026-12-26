@@ -278,8 +278,8 @@ public struct TootPage: View {
             isFocused = true
           }
           .interactiveDismissDisabled(store.isEditing)
-          .alert($store.scope(\.alert, action: \.alert))
-          .sheet(item: $store.scope(\.selectMastodonAccount, action: \.selectMastodonAccount)) { store in
+          .alert($store.scope(\.$alert, action: \.alert))
+          .sheet(item: $store.scope(\.$selectMastodonAccount, action: \.selectMastodonAccount)) { store in
             selectMastodonAccountPage(store: store)
           }
           .fullScreenCover(isPresented: $store.isShowPreview.sending(\.showPreview)) {

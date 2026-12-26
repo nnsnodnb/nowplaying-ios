@@ -243,12 +243,12 @@ public struct BlueskyAccountManagePage: View {
         store.send(.fetchBlueskyAccounts)
       }
       .sheet(
-        item: $store.scope(\.blueskyLogin, action: \.blueskyLogin),
+        item: $store.scope(\.$blueskyLogin, action: \.blueskyLogin),
         content: { store in
           BlueskyLoginPage(store: store)
         },
       )
-      .alert($store.scope(\.alert, action: \.alert))
+      .alert($store.scope(\.$alert, action: \.alert))
       .analyticsScreen(screenName: .blueskyAccountManage)
   }
 

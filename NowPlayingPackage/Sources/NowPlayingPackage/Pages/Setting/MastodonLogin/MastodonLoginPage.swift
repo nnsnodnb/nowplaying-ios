@@ -281,7 +281,7 @@ public struct MastodonLoginPage: View {
             },
           )
           .progress(store.isLoading)
-          .alert($store.scope(\.alert, action: \.alert))
+          .alert($store.scope(\.$alert, action: \.alert))
       },
     )
     .analyticsScreen(screenName: .mastodonLogin)

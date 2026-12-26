@@ -272,8 +272,8 @@ public struct PostPage: View {
             isFocused = true
           }
           .interactiveDismissDisabled(store.isEditing)
-          .alert($store.scope(\.alert, action: \.alert))
-          .sheet(item: $store.scope(\.selectBlueskyAccount, action: \.selectBlueskyAccount)) { store in
+          .alert($store.scope(\.$alert, action: \.alert))
+          .sheet(item: $store.scope(\.$selectBlueskyAccount, action: \.selectBlueskyAccount)) { store in
             selectBlueskyAccountPage(store: store)
           }
           .fullScreenCover(isPresented: $store.isShowPreview.sending(\.showPreview)) {

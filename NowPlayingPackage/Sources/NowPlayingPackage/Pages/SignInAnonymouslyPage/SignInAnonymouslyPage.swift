@@ -169,7 +169,7 @@ public struct SignInAnonymouslyPage: View {
       .task {
         await store.send(.signInIfNeeded).finish()
       }
-      .alert($store.scope(\.alert, action: \.alert))
+      .alert($store.scope(\.$alert, action: \.alert))
       .analyticsScreen(screenName: .signInAnonymously)
   }
 }
