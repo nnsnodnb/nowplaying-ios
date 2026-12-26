@@ -223,7 +223,7 @@ public struct MigrateV320Page: View {
         },
       )
       .progress(store.isMigrating, status: String(localized: .migratingData))
-      .alert($store.scope(\.alert, action: \.alert))
+      .alert($store.scope(\.$alert, action: \.alert))
     } else {
       Color(UIColor.systemBackground)
         .ignoresSafeArea(.all)

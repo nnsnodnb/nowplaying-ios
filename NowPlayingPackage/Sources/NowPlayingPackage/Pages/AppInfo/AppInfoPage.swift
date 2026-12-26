@@ -159,7 +159,7 @@ public struct AppInfoPage: View {
         .task {
           store.send(.fetchAppInfo)
         }
-        .alert($store.scope(\.alert, action: \.alert))
+        .alert($store.scope(\.$alert, action: \.alert))
     case .updateRequire:
       updateRequire
     case .updateAvailable:

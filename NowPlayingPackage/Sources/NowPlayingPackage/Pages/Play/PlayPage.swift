@@ -437,6 +437,21 @@ public struct PlayPage: View {
 
   // MARK: - Body
   public var body: some View {
+    root
+      .sheet(item: $store.scope(\.$destination, action: \.destination).tweet) { store in
+        TweetPage(store: store)
+      }
+      .sheet(item: $store.scope(\.$destination, action: \.destination).post) { store in
+        PostPage(store: store)
+      }
+      .sheet(item: $store.scope(\.$destination, action: \.destination).toot) { store in
+        TootPage(store: store)
+      }
+      .alert($store.scope(\.$destination, action: \.destination).alert)
+      .analyticsScreen(screenName: .play)
+  }
+
+  private var root: some View {
     SheetOrFullScreenCoverWrap(
       content: {
         content
@@ -447,7 +462,7 @@ public struct PlayPage: View {
               .animation(.easeInOut, value: store.backgroundColor)
           }
       },
-      item: $store.scope(\.destination, action: \.destination).setting,
+      item: $store.scope(\.$destination, action: \.destination).setting,
       sheet: { store in
         SettingPage(store: store)
       },
@@ -455,17 +470,6 @@ public struct PlayPage: View {
     .task {
       store.send(.onAppear)
     }
-    .sheet(item: $store.scope(\.$destination, action: \.destination).tweet) { store in
-      TweetPage(store: store)
-    }
-    .sheet(item: $store.scope(\.$destination, action: \.destination).post) { store in
-      PostPage(store: store)
-    }
-    .sheet(item: $store.scope(\.$destination, action: \.destination).toot) { store in
-      TootPage(store: store)
-    }
-    .alert($store.scope(\.$destination, action: \.destination).alert)
-    .analyticsScreen(screenName: .play)
   }
 
   @ViewBuilder private var content: some View {
